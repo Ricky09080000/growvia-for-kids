@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI内装イメージ動画｜Growvia for 子どもたち</title>
+    <meta name="description" content="AIで生成した内装イメージ動画でAirbnb・民泊の予約率UP。外国人ゲストへのビジュアルアピールを強化します。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+/* ═══════════════════════════════════════════════════
+   DESIGN TOKENS
+═══════════════════════════════════════════════════ */
+:root {
+    --green:      #14935e;
+    --green-dark: #0d6b44;
+    --accent:     #FF6B35;
+    --bg:         #FAF9F5;
+    --ink:        #1F2B24;
+    --sub-ink:    #5C6B62;
+    --pale:       #EAF4EE;
+    --border:     #D8E5DC;
+
+    /* TYPE SCALE — 48/32/24/16/13 */
+    --t1: clamp(1.75rem, 5vw, 3rem);       /* 28–48px */
+    --t2: clamp(1.5rem, 3.5vw, 2rem);      /* 24–32px */
+    --t3: 1.5rem;                           /* 24px */
+    --tbody: 1rem;                          /* 16px */
+    --tcap: 0.8125rem;                      /* 13px */
+
+    /* SPACING */
+    --sec-v: clamp(56px, 9vw, 112px);
+    --px: 24px;
+}
+
+/* ═══════════════════════════════════════════════════
+   RESET / BASE
+═══════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+body {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: var(--tbody);
+    line-height: 1.75;
+    color: var(--ink);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+ul, ol { list-style: none; }
+em { font-style: normal; }
+button { font-family: inherit; cursor: pointer; background: none; border: none; }
+
+/* ═══════════════════════════════════════════════════
+   SHARED COMPONENTS
+═══════════════════════════════════════════════════ */
+
+/* セクション見出し共通 */
+.sec-h2 {
+    font-family: 'Shippori Mincho', serif;
+    font-size: var(--t2);
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.3;
+}
+
+/* セクションラベル */
+.sec-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: var(--tcap);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--sub-ink);
+    margin-bottom: 20px;
+}
+.sec-label::before {
+    content: '';
+    display: block;
+    width: 20px;
+    height: 1.5px;
+    background: var(--green);
+    flex-shrink: 0;
+}
+
+/* コンテンツ幅コンテナ */
+.inner {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 var(--px);
+}
+
+/* ═══════════════════════════════════════════════════
+   NAV
+═══════════════════════════════════════════════════ */
+.site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding: 14px var(--px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.nav-logo img {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+.nav-logo-text {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.2;
+}
+.nav-logo-text small {
+    display: block;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: var(--tcap);
+    font-weight: 400;
+    color: var(--sub-ink);
+}
+.nav-cta {
+    display: inline-block;
+    background: var(--green);
+    color: #fff;
+    font-size: var(--tcap);
+    font-weight: 700;
+    padding: 9px 18px;
+    border-radius: 3px;
+    transition: background 0.2s;
+}
+.nav-cta:hover { background: var(--green-dark); }
+
+/* ═══════════════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════════════ */
+.hero {
+    background: var(--bg);
+    min-height: 88svh;
+    display: flex;
+    align-items: center;
+    padding: 60px var(--px) 72px;
+    position: relative;
+    overflow: hidden;
+}
+.hero::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--green);
+}
+.hero::after {
+    content: '';
+    position: absolute;
+    right: 0; top: 0; bottom: 0;
+    width: 6px;
+    background: var(--green);
+    display: none;
+}
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: var(--tcap);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--green);
+    margin-bottom: 28px;
+}
+.hero-eyebrow::before {
+    content: '';
+    width: 22px;
+    height: 1.5px;
+    background: var(--green);
+    display: block;
+}
+
+/* 見出し行ごとリビール（シグネチャ・アニメーション） */
+.hero-heading {
+    font-family: 'Shippori Mincho', serif;
+    font-size: var(--t1);
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--ink);
+    margin-bottom: 28px;
+}
+.hl { overflow: hidden; }
+.hl span {
+    display: block;
+    transform: translateY(108%);
+    animation: lineUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.hl:nth-child(1) span { animation-delay: 0.05s; }
+.hl:nth-child(2) span { animation-delay: 0.22s; }
+.hl:nth-child(3) span { animation-delay: 0.39s; }
+@keyframes lineUp {
+    to { transform: translateY(0); }
+}
+.hero-mark { color: var(--green); }
+
+.hero-body {
+    font-size: var(--tbody);
+    color: var(--sub-ink);
+    line-height: 1.8;
+    margin-bottom: 36px;
+    opacity: 0;
+    animation: fadeSlideUp 0.6s ease both 0.85s;
+}
+@keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-actions {
+    opacity: 0;
+    animation: fadeSlideUp 0.6s ease both 1.05s;
+}
+.hero-btns {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* ─── ボタン ── */
+.btn-primary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    background: var(--green);
+    color: #fff;
+    font-weight: 700;
+    font-size: var(--tbody);
+    padding: 17px 24px;
+    border-radius: 3px;
+    text-align: center;
+    transition: background 0.2s, transform 0.2s;
+}
+.btn-primary:hover { background: var(--green-dark); transform: translateY(-2px); }
+.btn-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    border: 1.5px solid var(--border);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: var(--tbody);
+    padding: 16px 24px;
+    border-radius: 3px;
+    text-align: center;
+    transition: border-color 0.2s, transform 0.2s;
+}
+.btn-ghost:hover { border-color: var(--green); transform: translateY(-2px); }
+
+/* ═══════════════════════════════════════════════════
+   FLOW LIST（課題・効果・フロー共通スタイル）
+═══════════════════════════════════════════════════ */
+.flow-list {
+    margin-top: 32px;
+    border-top: 2px solid var(--ink);
+}
+.flow-item {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--border);
+}
+.flow-num {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--green);
+    opacity: 0.25;
+    line-height: 1;
+    flex-shrink: 0;
+    width: 36px;
+    font-variant-numeric: tabular-nums;
+    margin-top: 2px;
+}
+.flow-body { flex: 1; }
+.flow-title {
+    font-weight: 700;
+    font-size: var(--tbody);
+    color: var(--ink);
+    margin-bottom: 4px;
+}
+.flow-desc {
+    font-size: var(--tcap);
+    color: var(--sub-ink);
+    line-height: 1.8;
+}
+
+/* ═══════════════════════════════════════════════════
+   PLANS
+═══════════════════════════════════════════════════ */
+.plans-table {
+    margin: 32px 0 0;
+    border-top: 2px solid var(--ink);
+}
+.plan-row {
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border);
+}
+.plan-row-left { margin-bottom: 10px; }
+.plan-name {
+    font-size: var(--tcap);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--sub-ink);
+    margin-bottom: 5px;
+}
+.plan-price {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+.plan-row.plan-highlight .plan-price { color: var(--green); }
+.plan-desc {
+    font-size: var(--tcap);
+    color: var(--sub-ink);
+    line-height: 1.75;
+}
+.plans-note {
+    margin-top: 20px;
+    font-size: var(--tcap);
+    color: var(--sub-ink);
+}
+
+/* ═══════════════════════════════════════════════════
+   CTA
+═══════════════════════════════════════════════════ */
+.sec-cta {
+    padding: var(--sec-v) 0;
+    background: var(--ink);
+}
+.cta-overline {
+    display: block;
+    font-size: var(--tcap);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin-bottom: 20px;
+}
+.cta-heading {
+    font-family: 'Shippori Mincho', serif;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    font-weight: 600;
+    color: #fff;
+    line-height: 1.35;
+    margin-bottom: 14px;
+}
+.cta-body {
+    font-size: var(--tbody);
+    color: rgba(255,255,255,0.55);
+    line-height: 1.75;
+    margin-bottom: 36px;
+}
+.cta-btns {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.btn-cta-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    background: var(--green);
+    color: #fff;
+    font-weight: 700;
+    font-size: var(--tbody);
+    padding: 18px 24px;
+    border-radius: 3px;
+    text-align: center;
+    transition: background 0.2s, transform 0.2s;
+}
+.btn-cta-line:hover { background: var(--green-dark); transform: translateY(-2px); }
+.btn-cta-line .btn-note { display: block; font-size: var(--tcap); font-weight: 400; opacity: 0.8; margin-top: 3px; }
+.btn-cta-demo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid rgba(255,255,255,0.25);
+    color: rgba(255,255,255,0.8);
+    font-weight: 700;
+    font-size: var(--tbody);
+    padding: 17px 24px;
+    border-radius: 3px;
+    text-align: center;
+    transition: border-color 0.2s, transform 0.2s;
+}
+.btn-cta-demo:hover { border-color: rgba(255,255,255,0.6); transform: translateY(-2px); }
+
+/* ═══════════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════════ */
+.lp-footer {
+    padding: 48px 0 36px;
+    background: var(--ink);
+    border-top: 1px solid rgba(255,255,255,0.08);
+}
+.footer-logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+.footer-logo-img {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    object-fit: cover;
+    opacity: 0.6;
+}
+.footer-logo-text {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.8);
+}
+.footer-tagline {
+    font-size: var(--tcap);
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 28px;
+    line-height: 1.6;
+}
+.footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+    margin-bottom: 20px;
+}
+.footer-nav a {
+    font-size: var(--tcap);
+    color: rgba(255,255,255,0.55);
+    transition: color 0.15s;
+}
+.footer-nav a:hover { color: #fff; }
+.footer-divider { border: none; border-top: 1px solid rgba(255,255,255,0.07); margin-bottom: 18px; }
+.footer-copy { font-size: 0.75rem; color: rgba(255,255,255,0.22); }
+.footer-legal { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-bottom: 16px; }
+.footer-legal a { font-size: 0.75rem; color: rgba(255,255,255,0.3); transition: color 0.15s; }
+.footer-legal a:hover { color: rgba(255,255,255,0.65); }
+
+/* ═══════════════════════════════════════════════════
+   FLOATING LINE BUTTON
+═══════════════════════════════════════════════════ */
+.floating-line {
+    position: fixed;
+    bottom: 20px;
+    right: 16px;
+    z-index: 200;
+    opacity: 0;
+    animation: fadeSlideUp 0.5s ease both 1.4s;
+}
+.floating-line a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--green);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.875rem;
+    padding: 12px 18px;
+    border-radius: 3px;
+    box-shadow: 0 4px 20px rgba(20,147,94,0.4);
+    transition: background 0.2s, transform 0.2s;
+}
+.floating-line a:hover { background: var(--green-dark); transform: translateY(-2px); }
+
+/* ═══════════════════════════════════════════════════
+   SCROLL REVEAL
+═══════════════════════════════════════════════════ */
+.reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+.reveal-d1 { transition-delay: 0.1s; }
+.reveal-d2 { transition-delay: 0.2s; }
+.reveal-d3 { transition-delay: 0.3s; }
+
+/* ═══════════════════════════════════════════════════
+   PAGE-SPECIFIC: SECTION WRAPPERS
+═══════════════════════════════════════════════════ */
+.sec-problem {
+    padding: var(--sec-v) 0;
+    background: var(--pale);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+.sec-effects {
+    padding: var(--sec-v) 0;
+    border-top: 1px solid var(--border);
+}
+.sec-plans {
+    padding: var(--sec-v) 0;
+    background: var(--pale);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+.sec-flow {
+    padding: var(--sec-v) 0;
+    border-top: 1px solid var(--border);
+}
+
+/* ═══════════════════════════════════════════════════
+   PAGE-SPECIFIC: DARK SAMPLES SECTION
+═══════════════════════════════════════════════════ */
+.sec-samples {
+    background: var(--ink);
+    padding: var(--sec-v) 0;
+}
+.samples-sec-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: var(--tcap);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 20px;
+}
+.samples-sec-label::before {
+    content: '';
+    display: block;
+    width: 20px;
+    height: 1.5px;
+    background: var(--green);
+    flex-shrink: 0;
+}
+.samples-h2 {
+    font-family: 'Shippori Mincho', serif;
+    font-size: var(--t2);
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 8px;
+    line-height: 1.3;
+}
+.samples-sub {
+    font-size: var(--tcap);
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 32px;
+}
+.video-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+}
+.video-card {
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 3px;
+    overflow: hidden;
+}
+.video-placeholder {
+    aspect-ratio: 16 / 9;
+    background: rgba(255,255,255,0.06);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    color: rgba(255,255,255,0.5);
+    cursor: pointer;
+}
+.video-caption-title {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+    padding: 14px 16px;
+}
+
+/* ═══════════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════════ */
+@media (min-width: 600px) {
+    :root { --px: 40px; }
+    .hero::after { display: block; }
+    .hero-btns { flex-direction: row; }
+    .btn-primary, .btn-ghost { flex: 1; }
+    .video-grid { grid-template-columns: repeat(2, 1fr); }
+    .plan-row { display: flex; align-items: flex-start; gap: 36px; }
+    .plan-row-left { flex-shrink: 0; width: 156px; margin-bottom: 0; }
+    .cta-btns { flex-direction: row; }
+    .btn-cta-line, .btn-cta-demo { flex: 1; }
+}
+@media (min-width: 900px) {
+    :root { --px: 56px; }
+}
+
+/* ═══════════════════════════════════════════════════
+   ACCESSIBILITY: prefers-reduced-motion
+═══════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+    .hl span,
+    .hero-body,
+    .hero-actions,
+    .floating-line,
+    .reveal {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+    }
+}
+    </style>
+</head>
+<body>
+
+<!-- ─── ナビゲーション ─── -->
+<nav class="site-nav">
+    <a href="../index.html" class="nav-logo">
+        <img src="../images/logo.png" alt="Growvia" onerror="this.style.display='none'">
+        <div class="nav-logo-text">
+            Growvia
+            <small>for 子どもたち</small>
+        </div>
+    </a>
+    <a href="https://lin.ee/o4N95GI" class="nav-cta">無料相談</a>
+</nav>
+
+<main>
+
+<!-- ① HERO -->
+<section class="hero">
+    <div class="hero-content">
+        <span class="hero-eyebrow">インバウンド向け — AI動画制作</span>
+        <h1 class="hero-heading">
+            <div class="hl"><span>AIで魅せる</span></div>
+            <div class="hl"><span>内装イメージ動画で</span></div>
+            <div class="hl"><span><em class="hero-mark">予約率</em>を上げる</span></div>
+        </h1>
+        <p class="hero-body">
+            AIで生成した高品質な内装イメージ動画で、Airbnb・民泊・体験型施設の予約率を向上させます。
+        </p>
+        <div class="hero-actions">
+            <div class="hero-btns">
+                <a href="https://lin.ee/o4N95GI" class="btn-primary">
+                    LINEで相談
+                </a>
+                <a href="#samples" class="btn-ghost">
+                    サンプルを見る
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ② 課題 -->
+<section class="sec-problem">
+    <div class="inner">
+        <div class="sec-label reveal">PROBLEM</div>
+        <h2 class="sec-h2 reveal reveal-d1">こんな課題、ありませんか？</h2>
+        <div class="flow-list reveal reveal-d2">
+            <div class="flow-item">
+                <div class="flow-num">01</div>
+                <div class="flow-body">
+                    <p class="flow-title">写真だけでは空間の魅力が十分に伝わらない</p>
+                </div>
+            </div>
+            <div class="flow-item">
+                <div class="flow-num">02</div>
+                <div class="flow-body">
+                    <p class="flow-title">動画制作会社に頼むとコストが高すぎる</p>
+                </div>
+            </div>
+            <div class="flow-item">
+                <div class="flow-num">03</div>
+                <div class="flow-body">
+                    <p class="flow-title">似たような物件との差別化が難しい</p>
+                </div>
+            </div>
+            <div class="flow-item">
+                <div class="flow-num">04</div>
+                <div class="flow-body">
+                    <p class="flow-title">外国人ゲストへのビジュアルアピールが弱い</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ③ 動画サンプル（ダーク） -->
+<section class="sec-samples" id="samples">
+    <div class="inner">
+        <div class="samples-sec-label reveal">SAMPLES</div>
+        <h2 class="samples-h2 reveal reveal-d1">サンプル動画</h2>
+        <p class="samples-sub reveal reveal-d2">実際のクオリティをご確認ください</p>
+        <div class="video-grid reveal reveal-d3">
+            <div class="video-card">
+                <div class="video-placeholder">&#9654;</div>
+                <div class="video-caption-title">モダンリビング</div>
+            </div>
+            <div class="video-card">
+                <div class="video-placeholder">&#9654;</div>
+                <div class="video-caption-title">和室スタイル</div>
+            </div>
+            <div class="video-card">
+                <div class="video-placeholder">&#9654;</div>
+                <div class="video-caption-title">自然派インテリア</div>
+            </div>
+            <div class="video-card">
+                <div class="video-placeholder">&#9654;</div>
+                <div class="video-caption-title">ミニマルデザイン</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ④ 効果 -->
+<section class="sec-effects">
+    <div class="inner">
+        <div class="sec-label reveal">EFFECTS</div>
+        <h2 class="sec-h2 reveal reveal-d1">導入で期待できる効果</h2>
+        <div class="flow-list reveal reveal-d2">
+            <div class="flow-item">
+                <div class="flow-num">01</div>
+                <div class="flow-body">
+                    <p class="flow-title">予約率の向上</p>
+                    <p class="flow-desc">動画ありの物件は視覚的印象が大きく変わり、問い合わせ・予約につながりやすくなります</p>
+                </div>
+            </div>
+            <div class="flow-item">
+                <div class="flow-num">02</div>
+                <div class="flow-body">
+                    <p class="flow-title">期待値のマッチング</p>
+                    <p class="flow-desc">入居前に空間イメージを正確に伝え、キャンセルや低評価を減らします</p>
+                </div>
+            </div>
+            <div class="flow-item">
+                <div class="flow-num">03</div>
+                <div class="flow-body">
+                    <p class="flow-title">SNS素材として活用</p>
+                    <p class="flow-desc">Instagram・TikTok・Reels に二次利用可能。フォロワー獲得にも活用できます</p>
+                </div>
+            </div>
+            <div class="flow-item">
+                <div class="flow-num">04</div>
+                <div class="flow-body">
+                    <p class="flow-title">言語の壁を超える</p>
+                    <p class="flow-desc">言葉なしで伝わるビジュアルで、外国人ゲストへもダイレクトにアピール</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ⑤ 料金 -->
+<section class="sec-plans">
+    <div class="inner">
+        <div class="sec-label reveal">PLANS</div>
+        <h2 class="sec-h2 reveal reveal-d1">料金について</h2>
+        <div class="plans-table reveal reveal-d2">
+            <div class="plan-row">
+                <div class="plan-row-left">
+                    <p class="plan-name">SINGLE</p>
+                    <p class="plan-price">ご相談ください</p>
+                </div>
+                <p class="plan-desc">1物件・動画1本（〜90秒）</p>
+            </div>
+            <div class="plan-row plan-highlight">
+                <div class="plan-row-left">
+                    <p class="plan-name">MULTI</p>
+                    <p class="plan-price">ご相談ください</p>
+                </div>
+                <p class="plan-desc">複数物件・複数バリエーション展開</p>
+            </div>
+        </div>
+        <p class="plans-note reveal">物件の規模・スタイルによって料金が変わります。まずはご相談ください。</p>
+    </div>
+</section>
+
+<!-- ⑥ 制作の流れ -->
+<section class="sec-flow">
+    <div class="inner">
+        <div class="sec-label reveal">FLOW</div>
+        <h2 class="sec-h2 reveal reveal-d1">制作の流れ</h2>
+        <div class="flow-list reveal reveal-d2">
+            <div class="flow-item">
+                <div class="flow-num">01</div>
+                <div class="flow-body">
+                    <p class="flow-title">ヒアリング</p>
+                    <p class="flow-desc">物件の特徴・ターゲット・希望スタイルをお聞きします</p>
+                </div>
+            </div>
+            <div class="flow-item">
+                <div class="flow-num">02</div>
+                <div class="flow-body">
+                    <p class="flow-title">AI映像生成</p>
+                    <p class="flow-desc">複数のスタイル・バリエーションを制作</p>
+                </div>
+            </div>
+            <div class="flow-item">
+                <div class="flow-num">03</div>
+                <div class="flow-body">
+                    <p class="flow-title">確認・調整</p>
+                    <p class="flow-desc">長さ・テキスト・BGMを調整（1回修正無料）</p>
+                </div>
+            </div>
+            <div class="flow-item">
+                <div class="flow-num">04</div>
+                <div class="flow-body">
+                    <p class="flow-title">納品</p>
+                    <p class="flow-desc">MP4形式で納品。Airbnb・Instagram等にすぐ使えます</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="sec-cta">
+    <div class="inner">
+        <span class="cta-overline reveal">無料相談受付中</span>
+        <h2 class="cta-heading reveal reveal-d1">まずはサンプルをご覧ください。</h2>
+        <p class="cta-body reveal reveal-d2">
+            物件の写真・希望スタイルをLINEでお送りいただければ、お見積りとサンプルをご提案します。
+        </p>
+        <div class="cta-btns reveal reveal-d3">
+            <a href="https://lin.ee/o4N95GI" class="btn-cta-line">
+                LINEで無料相談
+                <span class="btn-note">24時間受付 ／ 返信は当日中</span>
+            </a>
+            <a href="#samples" class="btn-cta-demo">
+                サンプルを先に見る
+            </a>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="lp-footer">
+    <div class="inner">
+        <div class="footer-logo-wrap">
+            <img src="../images/logo.png" alt="Growvia" class="footer-logo-img" onerror="this.style.display='none'">
+            <span class="footer-logo-text">Growvia for 子どもたち</span>
+        </div>
+        <p class="footer-tagline">現役保育者のAIエンジニアが、子ども向け事業者・インバウンド事業者をサポート</p>
+        <nav class="footer-nav" aria-label="フッターナビゲーション">
+            <a href="../index.html">Top</a>
+            <a href="../profile.html">About</a>
+            <a href="https://udify.app/chatbot/uLRzsv72qvWlhZpP" target="_blank" rel="noopener">Demo</a>
+            <a href="ai-app.html">AIアプリ</a>
+            <a href="https://lin.ee/o4N95GI">LINE相談</a>
+        </nav>
+        <hr class="footer-divider">
+        <div class="footer-legal">
+            <a href="../terms.html">利用規約</a>
+            <a href="../privacy.html">プライバシーポリシー</a>
+            <a href="../refund.html">返金・解約ポリシー</a>
+            <a href="../tokusho.html">特定商取引法に基づく表記</a>
+        </div>
+        <p class="footer-copy">&copy; 2026 Growvia for 子どもたち. All rights reserved.</p>
+    </div>
+</footer>
+
+<!-- フローティングLINEボタン -->
+<div class="floating-line">
+    <a href="https://lin.ee/o4N95GI">
+        <span aria-hidden="true">&#128172;</span>
+        無料相談
+    </a>
+</div>
+
+<script>
+// ─── スクロールリビール ────────────────────── //
+(function () {
+    var els = document.querySelectorAll('.reveal');
+    if (!els.length || !('IntersectionObserver' in window)) {
+        els.forEach(function(el) { el.classList.add('is-visible'); });
+        return;
+    }
+    var obs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) {
+            if (e.isIntersecting) {
+                e.target.classList.add('is-visible');
+                obs.unobserve(e.target);
+            }
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -20px 0px' });
+    els.forEach(function(el) { obs.observe(el); });
+}());
+</script>
+</body>
+</html>

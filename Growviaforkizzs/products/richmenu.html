@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LINEリッチメニューデザイン｜Growvia for 子どもたち</title>
+    <meta name="description" content="古くなったLINEリッチメニューをブランドに合ったデザインにリニューアル。AIアプリとのセット割引あり。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+/* ═══════════════════════════════════════════════════
+   DESIGN TOKENS
+═══════════════════════════════════════════════════ */
+:root {
+    --green:      #14935e;
+    --green-dark: #0d6b44;
+    --accent:     #FF6B35;
+    --bg:         #FAF9F5;
+    --ink:        #1F2B24;
+    --sub-ink:    #5C6B62;
+    --pale:       #EAF4EE;
+    --border:     #D8E5DC;
+
+    /* TYPE SCALE */
+    --t1: clamp(1.75rem, 5vw, 3rem);
+    --t2: clamp(1.5rem, 3.5vw, 2rem);
+    --t3: 1.5rem;
+    --tbody: 1rem;
+    --tcap: 0.8125rem;
+
+    /* SPACING */
+    --sec-v: clamp(56px, 9vw, 112px);
+    --px: 24px;
+}
+
+/* ═══════════════════════════════════════════════════
+   RESET / BASE
+═══════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+body {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: var(--tbody);
+    line-height: 1.75;
+    color: var(--ink);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+ul, ol { list-style: none; }
+em { font-style: normal; }
+button { font-family: inherit; cursor: pointer; background: none; border: none; }
+
+/* ═══════════════════════════════════════════════════
+   SHARED COMPONENTS
+═══════════════════════════════════════════════════ */
+.sec-h2 {
+    font-family: 'Shippori Mincho', serif;
+    font-size: var(--t2);
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.3;
+}
+.sec-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: var(--tcap);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--sub-ink);
+    margin-bottom: 20px;
+}
+.sec-label::before {
+    content: '';
+    display: block;
+    width: 20px;
+    height: 1.5px;
+    background: var(--green);
+    flex-shrink: 0;
+}
+.inner {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 var(--px);
+}
+.sub-ink {
+    font-size: var(--tcap);
+    color: var(--sub-ink);
+    margin-top: 10px;
+}
+
+/* ═══════════════════════════════════════════════════
+   NAV
+═══════════════════════════════════════════════════ */
+.site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding: 14px var(--px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.nav-logo img {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+.nav-logo-text {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.2;
+}
+.nav-logo-text small {
+    display: block;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: var(--tcap);
+    font-weight: 400;
+    color: var(--sub-ink);
+}
+.nav-cta {
+    display: inline-block;
+    background: var(--green);
+    color: #fff;
+    font-size: var(--tcap);
+    font-weight: 700;
+    padding: 9px 18px;
+    border-radius: 3px;
+    transition: background 0.2s;
+}
+.nav-cta:hover { background: var(--green-dark); }
+
+/* ═══════════════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════════════ */
+.hero {
+    background: var(--bg);
+    min-height: 88svh;
+    display: flex;
+    align-items: center;
+    padding: 60px var(--px) 72px;
+    position: relative;
+    overflow: hidden;
+}
+.hero::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--green);
+}
+.hero::after {
+    content: '';
+    position: absolute;
+    right: 0; top: 0; bottom: 0;
+    width: 6px;
+    background: var(--green);
+    display: none;
+}
+
+/* ─── Hero 2カラムレイアウト ─── */
+.hero-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+}
+.hero-content { position: relative; z-index: 1; }
+
+.hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: var(--tcap);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--green);
+    margin-bottom: 28px;
+}
+.hero-eyebrow::before {
+    content: '';
+    width: 22px;
+    height: 1.5px;
+    background: var(--green);
+    display: block;
+}
+
+/* ─── 見出し行ごとリビール ─── */
+.hero-heading {
+    font-family: 'Shippori Mincho', serif;
+    font-size: var(--t1);
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--ink);
+    margin-bottom: 28px;
+}
+.hl { overflow: hidden; }
+.hl span {
+    display: block;
+    transform: translateY(108%);
+    animation: lineUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.hl:nth-child(1) span { animation-delay: 0.05s; }
+.hl:nth-child(2) span { animation-delay: 0.22s; }
+.hl:nth-child(3) span { animation-delay: 0.39s; }
+.hl:nth-child(4) span { animation-delay: 0.56s; }
+@keyframes lineUp {
+    to { transform: translateY(0); }
+}
+.hero-mark { color: var(--green); }
+
+.hero-body {
+    font-size: var(--tbody);
+    color: var(--sub-ink);
+    line-height: 1.8;
+    margin-bottom: 36px;
+    opacity: 0;
+    animation: fadeSlideUp 0.6s ease both 0.85s;
+}
+@keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-actions {
+    opacity: 0;
+    animation: fadeSlideUp 0.6s ease both 1.05s;
+}
+.hero-btns {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* ─── ボタン ─── */
+.btn-primary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    background: var(--green);
+    color: #fff;
+    font-weight: 700;
+    font-size: var(--tbody);
+    padding: 17px 24px;
+    border-radius: 3px;
+    text-align: center;
+    transition: background 0.2s, transform 0.2s;
+}
+.btn-primary:hover { background: var(--green-dark); transform: translateY(-2px); }
+.btn-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    border: 1.5px solid var(--border);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: var(--tbody);
+    padding: 16px 24px;
+    border-radius: 3px;
+    text-align: center;
+    transition: border-color 0.2s, transform 0.2s;
+}
+.btn-ghost:hover { border-color: var(--green); transform: translateY(-2px); }
+
+/* ─── Hero リッチメニューモックアップ ─── */
+.hero-rm-col { width: 100%; }
+.hero-rm-mock {
+    background: #fff;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    padding: 20px;
+    box-shadow: 0 8px 32px rgba(31,43,36,0.1);
+}
+.hero-rm-label {
+    font-size: 0.5rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--sub-ink);
+    margin-bottom: 10px;
+    text-align: center;
+}
+.hero-rm-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+}
+.hero-rm-btn {
+    aspect-ratio: 1;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+}
+.hero-rm-icon { font-size: 1.3rem; }
+.hero-rm-text {
+    font-size: 0.45rem;
+    color: white;
+    font-weight: 700;
+}
+
+/* ═══════════════════════════════════════════════════
+   NUMBER LIST (共通)
+═══════════════════════════════════════════════════ */
+.num-list {
+    margin-top: 32px;
+    border-top: 1px solid var(--border);
+}
+.num-item {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+}
+.num-item-num {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--green);
+    opacity: 0.3;
+    flex-shrink: 0;
+    width: 36px;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    padding-top: 2px;
+}
+.num-item-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+.num-item-title {
+    font-weight: 700;
+    font-size: var(--tbody);
+    color: var(--ink);
+    line-height: 1.5;
+}
+.num-item-desc {
+    font-size: var(--tcap);
+    color: var(--sub-ink);
+    line-height: 1.75;
+}
+
+/* ═══════════════════════════════════════════════════
+   PROBLEM
+═══════════════════════════════════════════════════ */
+.sec-problem {
+    padding: var(--sec-v) 0;
+    background: var(--pale);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+/* ═══════════════════════════════════════════════════
+   GALLERY
+═══════════════════════════════════════════════════ */
+.sec-gallery {
+    padding: var(--sec-v) 0;
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+}
+.gallery-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 28px;
+}
+.gallery-card {
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+}
+.rm-mock {
+    padding: 16px;
+    background: #f8f8f8;
+}
+.rm-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+}
+.rm-btn {
+    aspect-ratio: 1;
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+}
+.rm-btn-icon { font-size: 1.2rem; }
+.rm-btn-label {
+    font-size: 0.4rem;
+    color: rgba(255,255,255,0.9);
+    font-weight: 700;
+}
+.gallery-card-title {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink);
+    padding: 12px 14px;
+    border-top: 1px solid var(--border);
+}
+
+/* ═══════════════════════════════════════════════════
+   FEATURES
+═══════════════════════════════════════════════════ */
+.sec-features {
+    padding: var(--sec-v) 0;
+    background: var(--pale);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+/* ═══════════════════════════════════════════════════
+   PLANS
+═══════════════════════════════════════════════════ */
+.sec-plans {
+    padding: var(--sec-v) 0;
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+}
+.plans-table {
+    margin: 32px 0 0;
+    border-top: 2px solid var(--ink);
+}
+.plan-row {
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border);
+}
+.plan-row-left { margin-bottom: 10px; }
+.plan-name {
+    font-size: var(--tcap);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--sub-ink);
+    margin-bottom: 5px;
+}
+.plan-price {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.05;
+    font-variant-numeric: tabular-nums;
+}
+.plan-price-unit {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: var(--tcap);
+    font-weight: 400;
+    color: var(--sub-ink);
+}
+.plan-row.plan-highlight .plan-price { color: var(--green); }
+.plan-desc {
+    font-size: var(--tcap);
+    color: var(--sub-ink);
+    line-height: 1.75;
+}
+.plans-note {
+    margin-top: 20px;
+    font-size: var(--tcap);
+    color: var(--sub-ink);
+}
+
+/* ═══════════════════════════════════════════════════
+   FLOW
+═══════════════════════════════════════════════════ */
+.sec-flow {
+    padding: var(--sec-v) 0;
+    background: var(--pale);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+/* ═══════════════════════════════════════════════════
+   CTA
+═══════════════════════════════════════════════════ */
+.sec-cta {
+    padding: var(--sec-v) 0;
+    background: var(--ink);
+}
+.cta-overline {
+    display: block;
+    font-size: var(--tcap);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin-bottom: 20px;
+}
+.cta-heading {
+    font-family: 'Shippori Mincho', serif;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    font-weight: 600;
+    color: #fff;
+    line-height: 1.35;
+    margin-bottom: 14px;
+}
+.cta-body {
+    font-size: var(--tbody);
+    color: rgba(255,255,255,0.55);
+    line-height: 1.75;
+    margin-bottom: 36px;
+}
+.cta-btns {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.btn-cta-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    background: var(--green);
+    color: #fff;
+    font-weight: 700;
+    font-size: var(--tbody);
+    padding: 18px 24px;
+    border-radius: 3px;
+    text-align: center;
+    transition: background 0.2s, transform 0.2s;
+}
+.btn-cta-line:hover { background: var(--green-dark); transform: translateY(-2px); }
+.btn-cta-line .btn-note { display: block; font-size: var(--tcap); font-weight: 400; opacity: 0.8; margin-top: 3px; }
+.btn-cta-demo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid rgba(255,255,255,0.25);
+    color: rgba(255,255,255,0.8);
+    font-weight: 700;
+    font-size: var(--tbody);
+    padding: 17px 24px;
+    border-radius: 3px;
+    text-align: center;
+    transition: border-color 0.2s, transform 0.2s;
+}
+.btn-cta-demo:hover { border-color: rgba(255,255,255,0.6); transform: translateY(-2px); }
+
+/* ═══════════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════════ */
+.lp-footer {
+    padding: 48px 0 36px;
+    background: var(--ink);
+    border-top: 1px solid rgba(255,255,255,0.08);
+}
+.footer-logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+.footer-logo-img {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    object-fit: cover;
+    opacity: 0.6;
+}
+.footer-logo-text {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.8);
+}
+.footer-tagline {
+    font-size: var(--tcap);
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 28px;
+    line-height: 1.6;
+}
+.footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+    margin-bottom: 20px;
+}
+.footer-nav a {
+    font-size: var(--tcap);
+    color: rgba(255,255,255,0.55);
+    transition: color 0.15s;
+}
+.footer-nav a:hover { color: #fff; }
+.footer-divider { border: none; border-top: 1px solid rgba(255,255,255,0.07); margin-bottom: 18px; }
+.footer-copy { font-size: 0.75rem; color: rgba(255,255,255,0.22); }
+.footer-legal { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-bottom: 16px; }
+.footer-legal a { font-size: 0.75rem; color: rgba(255,255,255,0.3); transition: color 0.15s; }
+.footer-legal a:hover { color: rgba(255,255,255,0.65); }
+
+/* ═══════════════════════════════════════════════════
+   FLOATING LINE BUTTON
+═══════════════════════════════════════════════════ */
+.floating-line {
+    position: fixed;
+    bottom: 20px;
+    right: 16px;
+    z-index: 200;
+    opacity: 0;
+    animation: fadeSlideUp 0.5s ease both 1.4s;
+}
+.floating-line a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--green);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.875rem;
+    padding: 12px 18px;
+    border-radius: 3px;
+    box-shadow: 0 4px 20px rgba(20,147,94,0.4);
+    transition: background 0.2s, transform 0.2s;
+}
+.floating-line a:hover { background: var(--green-dark); transform: translateY(-2px); }
+
+/* ═══════════════════════════════════════════════════
+   SCROLL REVEAL
+═══════════════════════════════════════════════════ */
+.reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+.reveal-d1 { transition-delay: 0.1s; }
+.reveal-d2 { transition-delay: 0.2s; }
+.reveal-d3 { transition-delay: 0.3s; }
+
+/* ═══════════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════════ */
+@media (min-width: 600px) {
+    :root { --px: 40px; }
+    /* Hero */
+    .hero::after { display: block; }
+    .hero-layout { flex-direction: row; align-items: center; gap: 52px; }
+    .hero-content { flex: 1; min-width: 0; }
+    .hero-rm-col { flex-shrink: 0; width: 42%; }
+    /* Hero buttons */
+    .hero-btns { flex-direction: row; }
+    .btn-primary, .btn-ghost { flex: 1; }
+    /* Gallery */
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    /* Plans */
+    .plan-row { display: flex; align-items: flex-start; gap: 36px; }
+    .plan-row-left { flex-shrink: 0; width: 156px; margin-bottom: 0; }
+    /* CTA */
+    .cta-btns { flex-direction: row; }
+    .btn-cta-line, .btn-cta-demo { flex: 1; }
+}
+@media (min-width: 900px) {
+    :root { --px: 56px; }
+    .hero-rm-col { width: 38%; }
+}
+
+/* ═══════════════════════════════════════════════════
+   ACCESSIBILITY: prefers-reduced-motion
+═══════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+    .hl span,
+    .hero-body,
+    .hero-actions,
+    .floating-line,
+    .reveal {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+    }
+}
+    </style>
+</head>
+<body>
+
+<!-- ─── ナビゲーション ─── -->
+<nav class="site-nav">
+    <a href="../index.html" class="nav-logo">
+        <img src="../images/logo.png" alt="Growvia" onerror="this.style.display='none'">
+        <div class="nav-logo-text">
+            Growvia
+            <small>for 子どもたち</small>
+        </div>
+    </a>
+    <a href="https://lin.ee/o4N95GI" class="nav-cta">無料相談</a>
+</nav>
+
+<main>
+
+<!-- ① HERO ─── 行ごとリビール + 右側CSSモックアップ -->
+<section class="hero">
+    <div class="hero-layout">
+
+        <!-- テキスト側 -->
+        <div class="hero-content">
+            <span class="hero-eyebrow">LINE公式アカウント活用</span>
+            <h1 class="hero-heading">
+                <div class="hl"><span>LINE公式アカウントを</span></div>
+                <div class="hl"><span><em class="hero-mark">今っぽく</em></span></div>
+                <div class="hl"><span>リニューアル</span></div>
+            </h1>
+            <p class="hero-body">
+                古くなったリッチメニューをブランドに合ったデザインに。<br>スマホで見やすく、ボタンが押されるデザインへ。
+            </p>
+            <div class="hero-actions">
+                <div class="hero-btns">
+                    <a href="https://lin.ee/o4N95GI" class="btn-primary">LINEで相談</a>
+                    <a href="#gallery" class="btn-ghost">デザイン例を見る</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- リッチメニューモックアップ側 -->
+        <div class="hero-rm-col">
+            <div class="hero-rm-mock">
+                <p class="hero-rm-label">RICH MENU PREVIEW</p>
+                <div class="hero-rm-grid">
+                    <div class="hero-rm-btn" style="background:var(--green);">
+                        <span class="hero-rm-icon">🏠</span>
+                        <span class="hero-rm-text">ホーム</span>
+                    </div>
+                    <div class="hero-rm-btn" style="background:var(--green-dark);">
+                        <span class="hero-rm-icon">📅</span>
+                        <span class="hero-rm-text">予約</span>
+                    </div>
+                    <div class="hero-rm-btn" style="background:var(--green);">
+                        <span class="hero-rm-icon">🍱</span>
+                        <span class="hero-rm-text">給食</span>
+                    </div>
+                    <div class="hero-rm-btn" style="background:var(--green-dark);">
+                        <span class="hero-rm-icon">📞</span>
+                        <span class="hero-rm-text">電話</span>
+                    </div>
+                    <div class="hero-rm-btn" style="background:var(--green);">
+                        <span class="hero-rm-icon">💬</span>
+                        <span class="hero-rm-text">相談</span>
+                    </div>
+                    <div class="hero-rm-btn" style="background:var(--green-dark);">
+                        <span class="hero-rm-icon">❓</span>
+                        <span class="hero-rm-text">FAQ</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ② PROBLEM ─── 番号リスト -->
+<section class="sec-problem">
+    <div class="inner">
+        <div class="sec-label reveal">PROBLEM</div>
+        <h2 class="sec-h2 reveal reveal-d1">こんな課題、ありませんか？</h2>
+        <div class="num-list reveal reveal-d2">
+            <div class="num-item">
+                <div class="num-item-num">01</div>
+                <div class="num-item-body">
+                    <p class="num-item-title">リッチメニューのデザインが古く、ブランドイメージと合っていない</p>
+                </div>
+            </div>
+            <div class="num-item">
+                <div class="num-item-num">02</div>
+                <div class="num-item-body">
+                    <p class="num-item-title">ボタンが使われていない・クリック率が低い</p>
+                </div>
+            </div>
+            <div class="num-item">
+                <div class="num-item-num">03</div>
+                <div class="num-item-body">
+                    <p class="num-item-title">AIアプリを導入したが、LINEのUI設計が追いついていない</p>
+                </div>
+            </div>
+            <div class="num-item">
+                <div class="num-item-num">04</div>
+                <div class="num-item-body">
+                    <p class="num-item-title">業者任せになっていて、自分のイメージを伝えられない</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ③ GALLERY ─── 4枚のCSSモックアップ -->
+<section class="sec-gallery" id="gallery">
+    <div class="inner">
+        <div class="sec-label reveal">GALLERY</div>
+        <h2 class="sec-h2 reveal reveal-d1">デザインサンプル</h2>
+        <p class="sub-ink reveal reveal-d2">御施設のブランドに合わせて制作します</p>
+
+        <div class="gallery-grid reveal reveal-d3">
+
+            <!-- カード1: キッズカラフル -->
+            <div class="gallery-card">
+                <div class="rm-mock">
+                    <div class="rm-grid">
+                        <div class="rm-btn" style="background:#FF6B35;">
+                            <span class="rm-btn-icon">🏠</span>
+                            <span class="rm-btn-label">ホーム</span>
+                        </div>
+                        <div class="rm-btn" style="background:#FFB347;">
+                            <span class="rm-btn-icon">📅</span>
+                            <span class="rm-btn-label">予約</span>
+                        </div>
+                        <div class="rm-btn" style="background:#14935e;">
+                            <span class="rm-btn-icon">🍱</span>
+                            <span class="rm-btn-label">給食</span>
+                        </div>
+                        <div class="rm-btn" style="background:#FFB347;">
+                            <span class="rm-btn-icon">📞</span>
+                            <span class="rm-btn-label">電話</span>
+                        </div>
+                        <div class="rm-btn" style="background:#FF6B35;">
+                            <span class="rm-btn-icon">💬</span>
+                            <span class="rm-btn-label">相談</span>
+                        </div>
+                        <div class="rm-btn" style="background:#14935e;">
+                            <span class="rm-btn-icon">❓</span>
+                            <span class="rm-btn-label">FAQ</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="gallery-card-title">キッズカラフル</p>
+            </div>
+
+            <!-- カード2: スイムブルー -->
+            <div class="gallery-card">
+                <div class="rm-mock">
+                    <div class="rm-grid">
+                        <div class="rm-btn" style="background:#1a6fa8;">
+                            <span class="rm-btn-icon">🏠</span>
+                            <span class="rm-btn-label">ホーム</span>
+                        </div>
+                        <div class="rm-btn" style="background:#2980b9;">
+                            <span class="rm-btn-icon">📅</span>
+                            <span class="rm-btn-label">予約</span>
+                        </div>
+                        <div class="rm-btn" style="background:#1a6fa8;">
+                            <span class="rm-btn-icon">🏊</span>
+                            <span class="rm-btn-label">クラス</span>
+                        </div>
+                        <div class="rm-btn" style="background:#2980b9;">
+                            <span class="rm-btn-icon">📞</span>
+                            <span class="rm-btn-label">電話</span>
+                        </div>
+                        <div class="rm-btn" style="background:#1a6fa8;">
+                            <span class="rm-btn-icon">💬</span>
+                            <span class="rm-btn-label">相談</span>
+                        </div>
+                        <div class="rm-btn" style="background:#2980b9;">
+                            <span class="rm-btn-icon">❓</span>
+                            <span class="rm-btn-label">FAQ</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="gallery-card-title">スイムブルー</p>
+            </div>
+
+            <!-- カード3: グリーンブランド -->
+            <div class="gallery-card">
+                <div class="rm-mock">
+                    <div class="rm-grid">
+                        <div class="rm-btn" style="background:var(--green);">
+                            <span class="rm-btn-icon">🏠</span>
+                            <span class="rm-btn-label">ホーム</span>
+                        </div>
+                        <div class="rm-btn" style="background:var(--green-dark);">
+                            <span class="rm-btn-icon">📅</span>
+                            <span class="rm-btn-label">予約</span>
+                        </div>
+                        <div class="rm-btn" style="background:var(--green);">
+                            <span class="rm-btn-icon">🍱</span>
+                            <span class="rm-btn-label">給食</span>
+                        </div>
+                        <div class="rm-btn" style="background:var(--green-dark);">
+                            <span class="rm-btn-icon">📞</span>
+                            <span class="rm-btn-label">電話</span>
+                        </div>
+                        <div class="rm-btn" style="background:var(--green);">
+                            <span class="rm-btn-icon">💬</span>
+                            <span class="rm-btn-label">相談</span>
+                        </div>
+                        <div class="rm-btn" style="background:var(--green-dark);">
+                            <span class="rm-btn-icon">❓</span>
+                            <span class="rm-btn-label">FAQ</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="gallery-card-title">グリーンブランド</p>
+            </div>
+
+            <!-- カード4: インバウンドダーク -->
+            <div class="gallery-card">
+                <div class="rm-mock">
+                    <div class="rm-grid">
+                        <div class="rm-btn" style="background:#2c2c2c;">
+                            <span class="rm-btn-icon">🏠</span>
+                            <span class="rm-btn-label" style="color:rgba(255,255,255,0.9);">ホーム</span>
+                        </div>
+                        <div class="rm-btn" style="background:#3a3a3a;">
+                            <span class="rm-btn-icon">📅</span>
+                            <span class="rm-btn-label" style="color:rgba(255,255,255,0.9);">予約</span>
+                        </div>
+                        <div class="rm-btn" style="background:#2c2c2c;">
+                            <span class="rm-btn-icon">🌏</span>
+                            <span class="rm-btn-label" style="color:rgba(255,255,255,0.9);">English</span>
+                        </div>
+                        <div class="rm-btn" style="background:#3a3a3a;">
+                            <span class="rm-btn-icon">📞</span>
+                            <span class="rm-btn-label" style="color:rgba(255,255,255,0.9);">電話</span>
+                        </div>
+                        <div class="rm-btn" style="background:#2c2c2c;">
+                            <span class="rm-btn-icon">💬</span>
+                            <span class="rm-btn-label" style="color:rgba(255,255,255,0.9);">相談</span>
+                        </div>
+                        <div class="rm-btn" style="background:#3a3a3a;">
+                            <span class="rm-btn-icon">❓</span>
+                            <span class="rm-btn-label" style="color:rgba(255,255,255,0.9);">FAQ</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="gallery-card-title">インバウンドダーク</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ④ FEATURES ─── 番号リスト -->
+<section class="sec-features">
+    <div class="inner">
+        <div class="sec-label reveal">FEATURES</div>
+        <h2 class="sec-h2 reveal reveal-d1">Growviaのリッチメニューの特徴</h2>
+        <div class="num-list reveal reveal-d2">
+            <div class="num-item">
+                <div class="num-item-num">01</div>
+                <div class="num-item-body">
+                    <p class="num-item-title">AIアプリとのセット割引あり</p>
+                    <p class="num-item-desc">AIアプリとの同時申し込みで割引適用</p>
+                </div>
+            </div>
+            <div class="num-item">
+                <div class="num-item-num">02</div>
+                <div class="num-item-body">
+                    <p class="num-item-title">御施設ブランドに合わせたデザイン</p>
+                    <p class="num-item-desc">カラー・フォント・アイコンをオリジナル制作</p>
+                </div>
+            </div>
+            <div class="num-item">
+                <div class="num-item-num">03</div>
+                <div class="num-item-body">
+                    <p class="num-item-title">LINE公式アカウント最新仕様対応</p>
+                    <p class="num-item-desc">スマホ表示最適化済み・規定サイズ確認済み</p>
+                </div>
+            </div>
+            <div class="num-item">
+                <div class="num-item-num">04</div>
+                <div class="num-item-body">
+                    <p class="num-item-title">修正対応付き</p>
+                    <p class="num-item-desc">1回まで無料で修正対応</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ⑤ PLANS ─── テーブル型 -->
+<section class="sec-plans">
+    <div class="inner">
+        <div class="sec-label reveal">PLANS</div>
+        <h2 class="sec-h2 reveal reveal-d1">料金について</h2>
+        <div class="plans-table reveal reveal-d2">
+            <div class="plan-row">
+                <div class="plan-row-left">
+                    <p class="plan-name">SINGLE</p>
+                    <p class="plan-price">ご相談<span class="plan-price-unit">ください</span></p>
+                </div>
+                <p class="plan-desc">リッチメニュー1デザイン（修正1回込み）</p>
+            </div>
+            <div class="plan-row plan-highlight">
+                <div class="plan-row-left">
+                    <p class="plan-name">SET</p>
+                    <p class="plan-price">ご相談<span class="plan-price-unit">ください</span></p>
+                </div>
+                <p class="plan-desc">AIアプリ＋リッチメニューのセット（割引適用）</p>
+            </div>
+        </div>
+        <p class="plans-note reveal">セットプランはAIアプリと同時申し込みで割引が適用されます。</p>
+    </div>
+</section>
+
+<!-- ⑥ FLOW ─── 制作の流れ -->
+<section class="sec-flow">
+    <div class="inner">
+        <div class="sec-label reveal">FLOW</div>
+        <h2 class="sec-h2 reveal reveal-d1">制作の流れ</h2>
+        <div class="num-list reveal reveal-d2">
+            <div class="num-item">
+                <div class="num-item-num">01</div>
+                <div class="num-item-body">
+                    <p class="num-item-title">ヒアリング</p>
+                    <p class="num-item-desc">ブランドイメージ・使いたいボタン機能・参考デザインをお聞きします</p>
+                </div>
+            </div>
+            <div class="num-item">
+                <div class="num-item-num">02</div>
+                <div class="num-item-body">
+                    <p class="num-item-title">デザイン提案</p>
+                    <p class="num-item-desc">2〜3案を制作してご提案</p>
+                </div>
+            </div>
+            <div class="num-item">
+                <div class="num-item-num">03</div>
+                <div class="num-item-body">
+                    <p class="num-item-title">修正・調整</p>
+                    <p class="num-item-desc">フィードバックをもとに調整（1回無料）</p>
+                </div>
+            </div>
+            <div class="num-item">
+                <div class="num-item-num">04</div>
+                <div class="num-item-body">
+                    <p class="num-item-title">納品・設定サポート</p>
+                    <p class="num-item-desc">画像データとともにLINE公式への設定方法もご案内</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA ─── インクカラー背景 -->
+<section class="sec-cta">
+    <div class="inner">
+        <span class="cta-overline reveal">無料相談受付中</span>
+        <h2 class="cta-heading reveal reveal-d1">まずはデザインをご相談ください。</h2>
+        <p class="cta-body reveal reveal-d2">
+            御施設のブランドカラーや使いたいボタン機能など、イメージをLINEでお伝えいただければデザイン案をご提案します。
+        </p>
+        <div class="cta-btns reveal reveal-d3">
+            <a href="https://lin.ee/o4N95GI" class="btn-cta-line">
+                LINEで無料相談
+                <span class="btn-note">24時間受付 ／ 返信は当日中</span>
+            </a>
+            <a href="#gallery" class="btn-cta-demo">ギャラリーを見る</a>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="lp-footer">
+    <div class="inner">
+        <div class="footer-logo-wrap">
+            <img src="../images/logo.png" alt="Growvia" class="footer-logo-img" onerror="this.style.display='none'">
+            <span class="footer-logo-text">Growvia for 子どもたち</span>
+        </div>
+        <p class="footer-tagline">現役保育者のAIエンジニアが、子ども向け事業者・インバウンド事業者をサポート</p>
+        <div class="footer-nav">
+            <a href="../index.html">Top</a>
+            <a href="../profile.html">About</a>
+            <a href="https://udify.app/chatbot/uLRzsv72qvWlhZpP" target="_blank" rel="noopener">Demo</a>
+            <a href="ai-app.html">AIアプリ</a>
+            <a href="https://lin.ee/o4N95GI">LINE相談</a>
+        </div>
+        <hr class="footer-divider">
+        <div class="footer-legal">
+            <a href="../terms.html">利用規約</a>
+            <a href="../privacy.html">プライバシーポリシー</a>
+            <a href="../refund.html">返金・解約ポリシー</a>
+            <a href="../tokusho.html">特定商取引法に基づく表記</a>
+        </div>
+        <p class="footer-copy">&copy; 2026 Growvia for 子どもたち. All rights reserved.</p>
+    </div>
+</footer>
+
+<!-- フローティングLINEボタン -->
+<div class="floating-line">
+    <a href="https://lin.ee/o4N95GI">
+        <span aria-hidden="true">💬</span>
+        無料相談
+    </a>
+</div>
+
+<script>
+// ─── スクロールリビール ────────────────────── //
+(function () {
+    var els = document.querySelectorAll('.reveal');
+    if (!els.length || !('IntersectionObserver' in window)) {
+        els.forEach(function(el) { el.classList.add('is-visible'); });
+        return;
+    }
+    var obs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) {
+            if (e.isIntersecting) {
+                e.target.classList.add('is-visible');
+                obs.unobserve(e.target);
+            }
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -20px 0px' });
+    els.forEach(function(el) { obs.observe(el); });
+}());
+</script>
+</body>
+</html>
